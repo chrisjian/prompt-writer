@@ -1,6 +1,6 @@
 # DeepSeek API Reference
 
-Status: official-source verified 2026-09-09
+Status: official-source verified 2026-12-01
 
 ## Official sources
 
@@ -10,9 +10,9 @@ Status: official-source verified 2026-09-09
 - https://api-docs.deepseek.com/quick_start/pricing/
 - https://api-docs.deepseek.com/updates/
 
-## V4 models and thinking
+## V4 / V4.1 models and thinking
 
-- Official V4 IDs include `deepseek-v4-pro` and `deepseek-v4-flash`, with additional experimental variants documented separately.
+- Official IDs include `deepseek-v4-pro` and `deepseek-flash` (serving V4.1-Flash, e.g., `V4.1-Flash-1017`, native multimodal, 1M context), alongside earlier `deepseek-v4-flash` and experimental variants documented separately.
 - V4 thinking is currently enabled by default and the default effort is `high`.
 - Native effort is primarily `low`, `high`, `max`; compatibility inputs such as `medium` and `xhigh` can map to `high`, with additional mappings in compatibility interfaces.
 - In thinking mode, `temperature`, `top_p`, `presence_penalty` and `frequency_penalty` do not affect generation even when accepted for compatibility.
@@ -25,7 +25,7 @@ Status: official-source verified 2026-09-09
 
 ## Interfaces and output
 
-- Current V4 Pro/Flash service documents 1M context and compatibility across DeepSeek Responses/Chat interfaces plus documented compatibility layers.
+- Current V4 Pro / V4.1 Flash services document 1M context and compatibility across DeepSeek Responses/Chat interfaces plus documented compatibility layers.
 - JSON Output and Tool Calls have DeepSeek-specific semantics. Do not assume OpenAI Structured Outputs schema behavior solely because an interface is compatible.
 
 ## Migration boundary
