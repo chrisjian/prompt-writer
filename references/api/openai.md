@@ -1,14 +1,32 @@
 # OpenAI API Reference
 
-Status: official-source verified 2026-09-09
+Status: official-source verified 2026-12-01
 
 ## Official sources
 
 - https://developers.openai.com/api/docs/models
 - https://developers.openai.com/api/docs/guides/latest-model
+- https://developers.openai.com/api/docs/guides/using-gpt-6.2
+- https://developers.openai.com/api/docs/models/gpt-6.2-astra
+- https://developers.openai.com/api/docs/models/gpt-6.2-sol
+- https://developers.openai.com/api/docs/models/gpt-6.1-sol
 - https://developers.openai.com/api/docs/models/gpt-6-astra
 - https://developers.openai.com/api/docs/models/gpt-5.6-sol
 - https://developers.openai.com/api/docs/models/gpt-5.6-luna
+
+## GPT-6.2
+
+- Model IDs: `gpt-6.2-astra` and `gpt-6.2-sol`.
+- Current `reasoning.effort` options: `low`, `medium`, `high`, `xhigh`, `max`. `none` is rejected; set effort explicitly and start from `medium` when migrating rather than assuming a default.
+- Context window: 1,050,000 tokens. Max output: 128,000 tokens.
+- Use the Responses API for tool calling.
+
+## GPT-6.1 Sol
+
+- Model ID: `gpt-6.1-sol`.
+- Current `reasoning.effort` options: `low`, `medium` (default), `high`, `xhigh`, `max`. `none` and `minimal` are not supported.
+- Context window: 1,050,000 tokens. Max output: 128,000 tokens.
+- Use the Responses API for tool calling. Chat Completions is supported only for requests without tool calling.
 
 ## GPT-6 Astra
 
