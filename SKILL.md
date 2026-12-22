@@ -1,7 +1,7 @@
 ---
 name: prompt-writer
 disable-model-invocation: true
-description: 为 GPT-6.2 / GPT-6.1 Sol / GPT-6 Astra / GPT-5.6、Claude Fable 5.2 / Mythos 5.2 / Opus 5.5 / Fable 5/5.1、Gemini 4 / 3.x、Grok 4.7 / 4.6、DeepSeek V4 / V4.1、GLM 5.x、Doubao Seed 2.x / Evolving 等模型编写、审计、压缩和迁移高质量提示词，优先日常工作与 coding-agent 场景。默认使用跨模型 Core；只有存在会实质改变自然语言 Prompt 写法的 Model Profile 时才加载该 Profile。API/SDK、具体参数和协议仅在程序化接入任务中按需加载。仅在用户显式调用本技能时使用。
+description: 为 GPT-6.3 Astra / GPT-6.2 / GPT-6.1 / GPT-6 / GPT-5.6、Claude Opus 5.6 / Sonnet 5.6 / Fable 5.2 / Mythos 5.2 / Haiku 5.5 / Opus 5.5、Gemini Helium / 4 / 3.x、Grok 4.7 / 4.6、DeepSeek V4 / V4.1、GLM 5.x（含 5.4）、Doubao Seed 2.x / Evolving、Qwen 4 / 3.8、Kimi K3.1 / K3、MiniMax M4、Meta Muse、Mistral Large 4 等模型编写、审计、压缩和迁移高质量提示词，优先日常工作与 coding-agent 场景。默认使用跨模型 Core；只有存在会实质改变自然语言 Prompt 写法的 Model Profile 时才加载该 Profile。API/SDK、具体参数和协议仅在程序化接入任务中按需加载。仅在用户显式调用本技能时使用。
 ---
 
 # 多模型提示词工程
@@ -20,21 +20,26 @@ description: 为 GPT-6.2 / GPT-6.1 Sol / GPT-6 Astra / GPT-5.6、Claude Fable 5.
 
 默认只使用 Core。仅当目标模型存在会实质改变自然语言 Prompt 写法的 Profile 时才追加：
 
-- GPT-6.2 → `references/models/openai/gpt-6.2.md`
+- GPT-6.3 Astra → `references/models/openai/gpt-6.3.md`
+- GPT-6.2（Sol / Astra） → `references/models/openai/gpt-6.2.md`
 - GPT-6 Astra → `references/models/openai/gpt-6-astra.md`
 - GPT-5.6 → `references/models/openai/gpt-5.6.md`
-- Claude Fable 5.2 → `references/models/anthropic/claude-fable-5.2.md`
+- Claude Opus 5.6 → `references/models/anthropic/claude-opus-5.6.md`
+- Claude Sonnet 5.6 → `references/models/anthropic/claude-sonnet-5.6.md`
+- Claude Fable 5.2 / Mythos 5.2 → `references/models/anthropic/claude-fable-5.2.md`
+- Claude Haiku 5.5 → `references/models/anthropic/claude-haiku-5.5.md`
 - Claude Opus 5.5 → `references/models/anthropic/claude-opus-5.5.md`
 - Claude Fable 5.1 → `references/models/anthropic/claude-fable-5.1.md`
+- Gemini 4 / Gemini Helium → `references/models/google/gemini-4.md`
 - Gemini 3.x → `references/models/google/gemini-3.x.md`
 
-GPT-6.1 Sol、Claude Mythos 5.2 / Fable 5、Gemini 4、Grok 4.7 / 4.6、DeepSeek V4 / V4.1、GLM 5.x（含 5.3 / 5.4）、Doubao Seed 2.x / Evolving 当前直接使用 Core，不加载占位 Profile。未列出的模型也先使用 Core；不要从产品定位、API 能力或其他模型的行为推断 Prompt 特例。
+GPT-6.1 Terra / Sol、GPT-6 Luna、Claude Fable 5、Grok 4.7 / 4.6、DeepSeek V4 / V4.1（含 `V4.1-Flash-1214`）、GLM 5.x（含 5.3 / 5.4）、Doubao Seed 2.x / Evolving、Qwen 4 / 3.8、Kimi K3.1 / K3、MiniMax M4 / M3.1、Meta Muse / Llama 4、Mistral Large 4 当前直接使用 Core，不加载占位 Profile。未列出的模型也先使用 Core；不要从产品定位、API 能力或其他模型的行为推断 Prompt 特例。
 
 ### API
 
 仅当任务要求 API/SDK、程序化接入、具体模型参数或协议时，加载目标厂商的 `references/api/*.md`。普通 Prompt 写作、coding-agent Prompt、研究/写作 Prompt、系统提示词优化和 Prompt 压缩不加载 API reference。
 
-厂商映射：OpenAI / Anthropic / Google / xAI / DeepSeek / Zhipu / ByteDance 分别对应 `references/api/openai.md`、`anthropic.md`、`google.md`、`xai.md`、`deepseek.md`、`zhipu.md`、`bytedance.md`。
+厂商映射：OpenAI / Anthropic / Google / xAI / Meta / Mistral / DeepSeek / Zhipu / ByteDance / Alibaba (Qwen) / Moonshot (Kimi) / MiniMax 分别对应 `references/api/` 下的 `openai.md`、`anthropic.md`、`google.md`、`xai.md`、`meta.md`、`mistral.md`、`deepseek.md`、`zhipu.md`、`bytedance.md`、`alibaba.md`、`moonshot.md`、`minimax.md`。
 
 如果任务依赖某个 Agent harness 的 rules、Skills、subagents、hooks、permissions、worktree、plan mode 等机制，只在确有需要时核验该 harness 的当前行为；不要把宿主能力当成模型特性。
 

@@ -10,9 +10,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 MODEL_PROFILES = (
+    "references/models/openai/gpt-6.3.md",
+    "references/models/openai/gpt-6.2.md",
     "references/models/openai/gpt-6-astra.md",
     "references/models/openai/gpt-5.6.md",
+    "references/models/anthropic/claude-opus-5.6.md",
+    "references/models/anthropic/claude-sonnet-5.6.md",
+    "references/models/anthropic/claude-fable-5.2.md",
+    "references/models/anthropic/claude-haiku-5.5.md",
+    "references/models/anthropic/claude-opus-5.5.md",
     "references/models/anthropic/claude-fable-5.1.md",
+    "references/models/google/gemini-4.md",
     "references/models/google/gemini-3.x.md",
 )
 API_REFS = (
@@ -20,9 +28,14 @@ API_REFS = (
     "references/api/anthropic.md",
     "references/api/google.md",
     "references/api/xai.md",
+    "references/api/meta.md",
+    "references/api/mistral.md",
     "references/api/deepseek.md",
     "references/api/zhipu.md",
     "references/api/bytedance.md",
+    "references/api/alibaba.md",
+    "references/api/moonshot.md",
+    "references/api/minimax.md",
 )
 REQUIRED_FILES = (
     "AGENTS.md", "SKILL.md", "README.md", "agents/openai.yaml",
