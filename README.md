@@ -19,15 +19,20 @@ Harness = 任务确实依赖时实时核验，不维护固定模型 Profile
 
 | 模型 | Profile |
 | --- | --- |
-| GPT-6.2 | `references/models/openai/gpt-6.2.md` |
+| GPT-6.3 Astra | `references/models/openai/gpt-6.3.md` |
+| GPT-6.2（Sol / Astra） | `references/models/openai/gpt-6.2.md` |
 | GPT-6 Astra | `references/models/openai/gpt-6-astra.md` |
 | GPT-5.6 | `references/models/openai/gpt-5.6.md` |
-| Claude Fable 5.2 | `references/models/anthropic/claude-fable-5.2.md` |
+| Claude Opus 5.6 | `references/models/anthropic/claude-opus-5.6.md` |
+| Claude Sonnet 5.6 | `references/models/anthropic/claude-sonnet-5.6.md` |
+| Claude Fable 5.2 / Mythos 5.2 | `references/models/anthropic/claude-fable-5.2.md` |
+| Claude Haiku 5.5 | `references/models/anthropic/claude-haiku-5.5.md` |
 | Claude Opus 5.5 | `references/models/anthropic/claude-opus-5.5.md` |
 | Claude Fable 5.1 | `references/models/anthropic/claude-fable-5.1.md` |
+| Gemini 4 / Gemini Helium | `references/models/google/gemini-4.md` |
 | Gemini 3.x | `references/models/google/gemini-3.x.md` |
 
-当前直接使用 Core：GPT-6.1 Sol、Claude Mythos 5.2 / Fable 5、Gemini 4、Grok 4.7 / 4.6、DeepSeek V4 / V4.1、GLM 5.x（含 5.3 / 5.4）、Doubao Seed 2.x / Evolving。没有 Profile 不代表模型“不支持”，只表示当前没有值得加入默认 Prompt 上下文的 model-specific delta。
+当前直接使用 Core：GPT-6.1 Terra / Sol、GPT-6 Luna、Claude Fable 5、Grok 4.7 / 4.6、DeepSeek V4 / V4.1（含 `V4.1-Flash-1214`）、GLM 5.x（含 5.3 / 5.4）、Doubao Seed 2.x / Evolving、Qwen 4 / 3.8、Kimi K3.1 / K3、MiniMax M4 / M3.1、Meta Muse / Llama 4、Mistral Large 4。没有 Profile 不代表模型“不支持”，只表示当前没有值得加入默认 Prompt 上下文的 model-specific delta。
 
 Profile 的准入与维护规则见 [AGENTS.md](AGENTS.md)。
 
@@ -53,17 +58,17 @@ Skill 默认不自动进入上下文：
 示例：
 
 ```text
-$prompt-writer 把这段 coding prompt 优化给 GPT-6 Astra 用：……
+$prompt-writer 把这段 coding prompt 优化给 GPT-6.3 Astra 用：……
 ```
 
 ```text
-$prompt-writer 把 Gemini 2.5 的旧 prompt 迁到 Gemini 3：……
+$prompt-writer 把 Gemini 3 的旧 prompt 迁到 Gemini Helium：……
 ```
 
 只有明确的程序化接入任务才进入 API 层：
 
 ```text
-$prompt-writer 给 DeepSeek V4 Pro 写 thinking + tools 的 API 接入要求，并把 API state 和模型可见 Prompt 分开。
+$prompt-writer 给 DeepSeek V4.1 Flash 写 thinking + tools 的 API 接入要求，并把 API state 和模型可见 Prompt 分开。
 ```
 
 ## 核心能力
@@ -97,9 +102,14 @@ $prompt-writer 给 DeepSeek V4 Pro 写 thinking + tools 的 API 接入要求，�
 │       ├── anthropic.md
 │       ├── google.md
 │       ├── xai.md
+│       ├── meta.md
+│       ├── mistral.md
 │       ├── deepseek.md
 │       ├── zhipu.md
-│       └── bytedance.md
+│       ├── bytedance.md
+│       ├── alibaba.md
+│       ├── moonshot.md
+│       └── minimax.md
 ├── evals/
 │   ├── core.json
 │   ├── models/<vendor>/*.json

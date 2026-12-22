@@ -1,37 +1,33 @@
 # DeepSeek API Reference
 
-Status: official-source verified 2026-12-01
+Status: official-source verified 2026-12-22
 
 ## Official sources
 
-- https://api-docs.deepseek.com/guides/thinking_mode/
-- https://api-docs.deepseek.com/api/create-response/
-- https://api-docs.deepseek.com/api/create-chat-completion/
-- https://api-docs.deepseek.com/quick_start/pricing/
+- https://api-docs.deepseek.com/news/news261214/
 - https://api-docs.deepseek.com/updates/
+- https://api-docs.deepseek.com/quick_start/pricing/
+- https://api-docs.deepseek.com/guides/thinking_mode/
+- https://api-docs.deepseek.com/guides/responses_api/
+- https://api-docs.deepseek.com/guides/anthropic_api/
+- https://api-docs.deepseek.com/guides/tool_calls/
+- https://api-docs.deepseek.com/guides/computer_use/
+- https://api-docs.deepseek.com/guides/web_tools/
 
-## V4 / V4.1 models and thinking
+## V4 / V4.1 models, thinking, and sampling
 
-- Official IDs include `deepseek-v4-pro` and `deepseek-flash` (serving V4.1-Flash, e.g., `V4.1-Flash-1017`, native multimodal, 1M context), alongside earlier `deepseek-v4-flash` and experimental variants documented separately.
-- V4 thinking is currently enabled by default and the default effort is `high`.
-- Native effort is primarily `low`, `high`, `max`; compatibility inputs such as `medium` and `xhigh` can map to `high`, with additional mappings in compatibility interfaces.
-- In thinking mode, `temperature`, `top_p`, `presence_penalty` and `frequency_penalty` do not affect generation even when accepted for compatibility.
+- Active IDs:
+  - `deepseek-flash`: serves `DeepSeek-V4.1-Flash-1214` (upgraded 2026-12-14 over `1017`; multimodal text+image input, 1M context, 384K max output, parallel tool calls, deferred tool loading `defer_loading`, and long-horizon Computer Use).
+  - `deepseek-v4-pro`: text-only flagship (1M context, 384K max output; ignores `defer_loading` and is not recommended for Computer Use).
+- Thinking is enabled by default with default effort `high`. Native effort levels are `low`, `high`, `max`; compatibility inputs such as `medium` and `xhigh` map to `high`. Disable thinking via `reasoning: {"effort": "none"}` (Responses API) or `thinking: {"type": "disabled"}` (Anthropic-compatible API).
+- Sampling in thinking mode: on `deepseek-v4-pro`, `temperature`, `top_p`, `presence_penalty`, and `frequency_penalty` do not affect generation in thinking mode; on `deepseek-flash` (`V4.1-Flash-1214`), `temperature` and penalties remain no-ops in thinking mode while `top_p` takes effect in thinking mode (lower bound `0.95`) and is fixed at `1.0` in non-thinking mode.
 
-## Tool-loop state
+## Tool-loop state and interfaces
 
-- With thinking + tools, historical `reasoning_content` must be preserved and returned correctly on subsequent requests; missing required state can cause API errors.
-- Without tools, the same state has different handling and should follow the current interface documentation.
-- `reasoning_content` is protocol state. Do not ask the model to manage it through natural-language prompt text.
+- With thinking + tools across Chat, Responses, and Anthropic-compatible interfaces, historical `reasoning_content` / thinking blocks must be preserved and returned unchanged on subsequent tool-loop turns; missing state can cause HTTP 400 errors.
+- Mid-conversation system messages follow `in-history` override semantics (later system messages override conflicting earlier ones) and must not be inserted between a tool call and its tool result.
+- Built-in web tools (`deepseek_web_search`, `deepseek_read_url`) cannot be forced in `tool_choice` (returns 400), and `web_fetch_tool_result` encrypted `signature` payloads must be replayed unchanged. Strict function schemas require `https://api.deepseek.com/beta` with `strict: true`, all properties `required`, and `additionalProperties: false`.
 
-## Interfaces and output
+## Migration and prompt boundary
 
-- Current V4 Pro / V4.1 Flash services document 1M context and compatibility across DeepSeek Responses/Chat interfaces plus documented compatibility layers.
-- JSON Output and Tool Calls have DeepSeek-specific semantics. Do not assume OpenAI Structured Outputs schema behavior solely because an interface is compatible.
-
-## Migration boundary
-
-When migrating old `deepseek-chat` / `deepseek-reasoner` integrations, verify current model IDs, thinking defaults, effort mappings, sampling behavior and tool-loop state rather than performing a string-only model replacement.
-
-## Prompt boundary
-
-Keep task instructions, scope and output behavior in Core. Keep thinking switches, effort mapping, sampling no-ops, `reasoning_content`, endpoints and JSON/tool protocol here.
+When migrating earlier `deepseek-chat`, `deepseek-reasoner`, or `V4.1-Flash-1017` integrations, recheck model IDs, modal capabilities, `top_p` behavior, and preserved `reasoning_content` state. Keep task instructions in Core and protocol state in API configuration.

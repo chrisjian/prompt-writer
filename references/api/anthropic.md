@@ -1,49 +1,57 @@
 # Anthropic API Reference
 
-Status: official-source verified 2026-12-01
+Status: official-source verified 2026-12-22
 
 ## Official sources
 
-- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
+- https://platform.claude.com/docs/en/release-notes/overview
+- https://platform.claude.com/docs/en/about-claude/model-deprecations
+- https://platform.claude.com/docs/en/models/opus-5-6/overview
+- https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6
+- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
 - https://platform.claude.com/docs/en/models/fable-5-2/overview
-- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5
+- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
+- https://platform.claude.com/docs/en/models/haiku-5-5/overview
+- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5
 - https://platform.claude.com/docs/en/models/opus-5-5/overview
-- https://platform.claude.com/docs/en/models/opus-5-5/migration-guide
-- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5
 - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1
-- https://platform.claude.com/docs/en/models/fable-5-1/overview
+- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5
+
+## Sampling parameter removal
+
+- `temperature`, `top_p`, and `top_k` were removed in API version `2026-10-21` (returning HTTP 400) and non-default values error on Claude 4.7+ across earlier API versions. Omit all three from requests.
+
+## Claude Opus 5.6 / Sonnet 5.6
+
+- Model IDs: `claude-opus-5-6` and `claude-sonnet-5-6` (released 2026-12-21). Context window: 1,000,000 tokens; max output: 128,000 tokens.
+- Adaptive thinking is always on (cannot be disabled, a breaking change when migrating from Sonnet 5.5). Default `output_config.effort` is `medium` on both (`low`, `medium`, `high`, `xhigh`, `max`); re-run effort sweeps rather than assuming parity with 5.5.
+- Thinking summaries return after reasoning finishes (with empty keepalive `thinking_delta` events); short live status lines require the `thinking.display: "titles"` beta (`thinking-display-titles-2026-12-01`).
+- Models after Claude 5.5 add the `schema_enforcement_failed` stop reason (strict JSON Schema keywords only; `nullable` returns 400), support up to 256 strict tools on Opus 5.6, require `computer_toolset_20260801`, and produce longer compaction summaries (set `max_tokens >= 16000`, or `>= 64000` at `xhigh`/`max`).
 
 ## Claude Fable 5.2 / Mythos 5.2
 
-- Model IDs: `claude-fable-5-2` and `claude-mythos-5-2`. Context window: 1,000,000 tokens; max output: 128,000 tokens.
-- Default effort is `high`; run a fresh effort sweep on the target workload rather than carrying over Fable 5.1 effort settings.
-- Computer use uses `computer_toolset_20260801`; advisor compatibility, on-demand compaction, and inline tools beta are API/harness features, not prompt switches.
+- Model IDs: `claude-fable-5-2` and `claude-mythos-5-2` (verified programs). Context window: 1,000,000 tokens; max output: 128,000 tokens.
+- Adaptive thinking is always on; default `output_config.effort` is `high` (`low`, `medium`, `high`, `xhigh`, `max`). Forced tool choice (`tool_choice` `any` or `tool`) returns HTTP 400.
+- Computer use requires `computer_toolset_20260801`; advisor execution, on-demand compaction, and inline/async tools are API/harness features, not prompt switches.
 
-## Claude Opus 5.5
+## Claude Haiku 5.5
 
-- Model ID: `claude-opus-5-5`. Adaptive thinking is always on; the default effort is `medium`. Tune effort using real workload results, not inherited Opus 5 settings.
-- Remove unsupported thinking-disabled and explicit thinking-budget requests on migration; do not use forced tool-choice modes rejected by Opus 5.5.
-- Preserved thinking blocks depend on the model and conversation history; keep required blocks intact rather than attempting to repair them with prompt text.
-- Progress notes between tool calls are returned as thinking blocks. The default display omits their text; clients that must show updates need the documented `thinking.display` and rendering flow.
+- Model ID: `claude-haiku-5-5`. Context window: 1,000,000 tokens; max output: 128,000 tokens (300K Batch beta). Minimum cacheable prompt is 512 tokens; uses the newer Claude 4.7+ tokenizer (~30% more tokens than Haiku 4.5).
+- Adaptive thinking is on by default (`medium` effort); `budget_tokens` returns HTTP 400. `thinking: {"type": "disabled"}` is permitted only at `high` effort or below (returns 400 at `xhigh`/`max`); watch for empty visible replies at `xhigh` if budget is exhausted inside thinking.
+- Safety refusals return `stop_reason: "refusal"` with no server-side fallback. Deliver mid-turn user messages as a user text block separate from `tool_result` blocks and harness system notices so injection defenses do not ignore them.
 
-## Effort
+## Claude Opus 5.5 and Fable 5 / 5.1 notes
 
-- Anthropic describes effort as the main intelligence/latency/cost control for Fable 5-family workloads.
-- For Fable 5, current guidance uses `high` as a default starting point for many tasks, with higher/lower levels evaluated against the workload rather than assumed better.
-- For Fable 5.1, re-evaluate all effort levels on the target task; same-named effort levels do not imply the same amount of thinking across model generations.
-- At low effort, Fable 5.1 may call search/retrieval tools less often. For current-fact workflows already configured at low effort, an explicit search trigger can be useful when the harness actually provides such a tool.
+- `claude-opus-5-5`: adaptive thinking always on, default effort `medium`; remove thinking-disabled, explicit thinking-budget, and rejected forced tool-choice settings on migration.
+- For Fable 5, current guidance uses `high` as a default starting point to benchmark against workload evals rather than a universal optimum.
+- For Fable 5.1, re-evaluate all effort levels; at `low` effort Fable 5.1 may call search/retrieval tools less often, so current-fact workflows already pinned to Fable 5.1 `low` can add an explicit search trigger when the harness provides search.
 
-## Thinking and conversation state
+## Thinking blocks and conversation state
 
-- Thinking visibility and preserved thinking blocks depend on the supported Anthropic API/harness mechanisms; do not request private chain-of-thought as ordinary response text.
-- Fable 5.1+ has stricter considerations around preserved thinking and append-only conversation histories. Editing earlier turns can invalidate the expected state/caching behavior.
-- Compaction, tool batching, progress-update mechanisms and long-running state are runtime/API features, not abilities created by prompt wording.
-
-## Integration boundary
-
-- Host-managed subagents, memory, async communication and UI progress mechanisms are not guaranteed by the model API alone.
-- When runnable integration details are requested, verify the current Anthropic API/model docs for the exact endpoint and supported fields.
+- Fable 5.1+, Haiku 5.5, Sonnet 5.6, and Opus 5.6 enforce append-only prefix checks on preserved thinking blocks (`system`, `tools`, and earlier turns must remain unchanged or HTTP 400 is returned unless binding controls drop blocks).
+- Thinking blocks are account-bound and model-bound (except `claude-opus-5-6`, which can read blocks generated by `claude-sonnet-5-6`, `claude-fable-5-2`, `claude-mythos-5-2`, and `claude-opus-5-5`). Opus 5.6 and Fable/Mythos 5.2 require 30-day data retention.
 
 ## Prompt boundary
 
-Keep model-visible instructions focused on task, scope, completion, style and tool-use behavior. Keep effort values, thinking/history protocol and state-management mechanics in the API/harness configuration.
+Keep model-visible instructions focused on task, scope, completion, style, and tool-use behavior. Keep effort values, thinking/history protocol, and state-management mechanics in the API/harness configuration.
